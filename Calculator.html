@@ -11,7 +11,15 @@
             document.getElementById('screen').innerText+=val;
         }
         function solve(){
-            document.getElementById('screen').innerText = eval(document.getElementById('screen').innerText);
+            const screen = document.getElementById('screen');
+            const expr = screen.innerText.trim();
+            if (!expr) return;
+            try {
+                const result = eval(expr);
+                screen.innerText = Number.isFinite(result) ? result : 'Error';
+            } catch (e) {
+                screen.innerText = 'Error';
+            }
         }
     </script>
 </head>
